@@ -1,4 +1,4 @@
-# 12. Create a Data View in Kibana
+# Create a Data View in Kibana
 
 A Data View allows Kibana to identify which Elasticsearch indexes contain the logs you want to explore.
 
@@ -30,28 +30,41 @@ Select the `Pod Logs` Data View to view the collected logs.
 
 Show logs from the Python application:
 
-### All Python application logs
+### Find all Error logs
+
+```text
+log : "*ERROR*"
+```
+
+### Find all warning logs
+
+```text
+log : "*WARN*"
+```
+
+### Find all Failure logs
+
+```text
+log : "*failed*"
+```
+
+### Show Logs from Monitoring namespace
+
+```text
+kubernetes.namespace_name :  monitor
+```
+
+### Show only Warning Logs from Monitoring namespace 
+
+```text
+kubernetes.namespace_name : "monitor" AND log : "*WARN*"
+```
+
+### Show all Logs of a specific pod 
 
 ```text
 kubernetes.pod_name : "python-logger"
-```
-
-### Show ERROR logs
-
-```text
-kubernetes.pod_name : "python-logger" and log : "*ERROR*"
-```
-
-### Show INFO logs
-
-```text
-kubernetes.pod_name : "python-logger" and log : "*INFO*"
-```
-
-### Show WARNING logs
-
-```text
-kubernetes.pod_name : "python-logger" and log : "*WARNING*"
+kubernetes.pod_name : "python-logger" AND log : "*ERROR*"
 ```
 
 ---
