@@ -15,9 +15,8 @@ kubectl create namespace logging
 
 # 2. Configure Fluent Bit Output
 
-Modify the Fluent Bit `outputs` section in its Helm values file.
-
-**Important:** You must configure the correct Elasticsearch password in the Fluent Bit values file. Otherwise, Fluent Bit will receive HTTP 401 authentication errors when trying to send logs to Elasticsearch.
+- Modify the Fluent Bit `outputs` section in its Helm values file.
+- Ensure the correct Elasticsearch password is configured in the Fluent Bit values file; otherwise, Fluent Bit will encounter HTTP 401 authentication errors when sending logs to Elasticsearch.
 
 ## Step 1: Retrieve the Elasticsearch Password
 
