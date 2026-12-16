@@ -1,14 +1,7 @@
 # Elastic Search Installation 
 
-## 1. Connect to Minikube
 
-Configure the Kubernetes configuration file:
-
-```bash
-export KUBECONFIG=/home/danish/kubeconfig/config.yaml
-```
-
-## 2. Add Helm Repositories and Install Elastic Search
+## 1. Add Helm Repositories and Install Elastic Search
 
 ```bash
 helm repo add elastic https://helm.elastic.co
