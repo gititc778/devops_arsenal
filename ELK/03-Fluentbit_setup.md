@@ -1,14 +1,7 @@
 # Fluent Bit Installation and Configuration
 
-## 1. Connect to Minikube
 
-Configure the Kubernetes configuration file:
-
-```bash
-export KUBECONFIG=/home/danish/kubeconfig/config.yaml
-```
-
-## 2. Add Helm Repositories
+## 1. Add Helm Repositories
 
 ```bash
 helm repo add elastic https://helm.elastic.co
@@ -16,10 +9,10 @@ helm repo add fluent https://fluent.github.io/helm-charts
 helm repo update
 helm pull fluent/fluent-bit --untar
 ```
-## 2. Before Installing Fluent bit we need to modify the values file
+## Before Installing Fluent bit we need to modify the values file
 ---
 
-# 3. Configure Fluent Bit Output
+# 2. Configure Fluent Bit Output
 
 Modify the Fluent Bit `outputs` section in its Helm values file.
 
