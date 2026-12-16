@@ -8,6 +8,7 @@ helm repo add elastic https://helm.elastic.co
 helm repo add fluent https://fluent.github.io/helm-charts
 helm repo update
 helm pull fluent/fluent-bit --untar
+kubectl create namespace logging
 ```
 ## Before Installing Fluent bit we need to modify the values file
 ---
