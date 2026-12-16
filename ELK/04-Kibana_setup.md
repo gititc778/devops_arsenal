@@ -9,7 +9,7 @@ helm repo add elastic https://helm.elastic.co
 helm repo update
 helm pull elastic/kibana --untar
 kubectl create namespace logging
-helm upgrade --install kibana . -n logging -f values-custom.yaml
+helm upgrade --install kibana . -n logging 
 
 ```
 
