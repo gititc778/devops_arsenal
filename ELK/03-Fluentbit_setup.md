@@ -1,22 +1,25 @@
 # Fluent Bit Installation and Configuration
 
+## 1. Connect to Minikube
 
-## 1. Add Helm Repositories and Install Fluent Bit
+Configure the Kubernetes configuration file:
+
+```bash
+export KUBECONFIG=/home/danish/kubeconfig/config.yaml
+```
+
+## 2. Add Helm Repositories
 
 ```bash
 helm repo add elastic https://helm.elastic.co
 helm repo add fluent https://fluent.github.io/helm-charts
 helm repo update
 helm pull fluent/fluent-bit --untar
-kubectl create namespace logging
-helm upgrade --install fluent-bit . -n logging
-
 ```
-
+## 2. Before Installing Fluent bit we need to modify the values file
 ---
 
-
-# 2. Configure Fluent Bit Output
+# 3. Configure Fluent Bit Output
 
 Modify the Fluent Bit `outputs` section in its Helm values file.
 
@@ -36,7 +39,7 @@ Copy the password returned by the command.
 
 ## Step 2: Configure the Fluent Bit Output
 
-Use the retrieved password in the `HTTP_Passwd` field.
+Use the retrieved password in the `HTTP_Passwd` field in the Helm values file
 
 ```yaml
 outputs: |
@@ -81,11 +84,10 @@ Replace `<ELASTICSEARCH_PASSWORD>` with the actual password retrieved in Step 1.
 - `tls On`: Enables TLS.
 - `tls.verify Off`: Disables TLS certificate verification.
 
-## Step 3: Upgrade Fluent Bit
+## Step 3: Install Fluent Bit
 
 After updating the values file, apply the configuration.
 
-Installed from the local chart directory:
 
 ```bash
 helm upgrade --install fluent-bit . -n logging
