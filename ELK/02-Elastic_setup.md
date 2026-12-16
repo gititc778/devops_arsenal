@@ -30,20 +30,3 @@ persistence:
 
 clusterHealthCheckParams: "wait_for_status=yellow&timeout=50s"
 ```
-
-
-### Configuration Explanation
-
-Both methods configure Elasticsearch with the same settings:
-
-- Runs one Elasticsearch replica.
-- Sets minimum master nodes to one.
-- Memory request: 512Mi.
-- Memory limit: 1Gi.
-- CPU request: 100m.
-- CPU limit: 500m.
-- Disables pod anti-affinity.
-- Disables persistent storage.
-- Allows the cluster to become healthy with at least yellow status.
-
-**Note:** Option 1 uses `--set` to pass values directly through the command line. Option 2 stores the same values in a reusable YAML file.
